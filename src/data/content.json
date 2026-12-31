@@ -1,0 +1,1057 @@
+{
+  "version": 1798721535480,
+  "settings": {
+    "email": "astu.csec@astu.edu.et",
+    "telegram": "https://t.me/CSEC_ASTU",
+    "linkedin": "https://www.linkedin.com/company/csec-astu/",
+    "github": "https://github.com/csec-astu",
+    "location": "Adama Science and Technology University, Adama, Ethiopia",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Adama+Science+and+Technology+University",
+    "calendarUrl": "",
+    "topAchievement": "devfest-addis-2026",
+    "partnerIntro": "Write to us about sponsoring a contest, offering internships, giving a talk, or anything else."
+  },
+  "hero": {
+    "title": "Meet the student engineers of ASTU",
+    "text": "CSEC ASTU is the Computer Science and Engineering Club at Adama Science and Technology University in Ethiopia. Our members build software, compete in programming and security contests, and teach each other."
+  },
+  "etcpc": {
+    "title": "We hosted Ethiopia's national university programming contest",
+    "text": "Teams from universities across Ethiopia came to Adama for the 11th ETCPC. It is the first step on the road to ICPC, the world contest.",
+    "dateText": "October 9–10, 2026",
+    "linkText": "See the event",
+    "href": "/events#11th-etcpc",
+    "image": "team",
+    "alt": "Nine medalists in front of the contest banner"
+  },
+  "people": {
+    "title": "The people in the club",
+    "caption": "Members in one of our classrooms at ASTU. Not everyone fit in the frame.",
+    "image": "group",
+    "alt": "More than twenty members standing together in a classroom"
+  },
+  "letter": {
+    "title": "A Letter from our president",
+    "lead": "Most of us came to ASTU without ever having built software. An older student sat with us in the lab and showed us how to start.",
+    "body": "The club still works that way. You join, you build something, and when it breaks, someone helps you fix it. A year later, you help the next person.\n\nIf you run a company, visit us. Bring a real problem and see how our students approach it.",
+    "name": "Milkessa Habtamu",
+    "role": "Club President",
+    "image": "",
+    "sample": true
+  },
+  "belief": "You learn engineering by building things people use. So our members start early, and put their work in front of judges.",
+  "stats": [
+    {
+      "id": "year-running",
+      "value": 12,
+      "suffix": "th",
+      "label": "year of the club"
+    },
+    {
+      "id": "active-members",
+      "value": 140,
+      "suffix": "+",
+      "label": "active members"
+    },
+    {
+      "id": "members-over-the-years",
+      "value": 500,
+      "suffix": "+",
+      "label": "members since the club began"
+    },
+    {
+      "id": "etcpc-hosted-at-astu-in-2026",
+      "value": 11,
+      "suffix": "th",
+      "label": "ETCPC, Ethiopia's university programming contest, hosted here in 2026"
+    }
+  ],
+  "divisions": [
+    {
+      "id": "development",
+      "name": "Development",
+      "kind": "division",
+      "logo": "",
+      "line": "Builds websites, apps and AI tools, including the ASTU colleges website.",
+      "fun": "Making an app that people use",
+      "about": "The Development Division teaches students to build complete web applications and put them online. New members start with a bootcamp and finish by presenting a project that works. After that, they learn the tools companies use in production.",
+      "lead": "Siham Kassim and Fetiya Yusuf",
+      "join": "New members complete a bootcamp and present a final project.",
+      "topics": [
+        "HTML, CSS and JavaScript",
+        "React and Node.js",
+        "MongoDB",
+        "GitHub Actions",
+        "Kubernetes",
+        "Sign-in and access control",
+        "Caching with Redis",
+        "Web security"
+      ],
+      "image": "dev-lab",
+      "alt": "Members working through a lab session together"
+    },
+    {
+      "id": "competitive-programming",
+      "name": "Competitive Programming",
+      "kind": "division",
+      "logo": "",
+      "line": "Trains for contests where teams of three solve programming problems against the clock.",
+      "fun": "Solving puzzles against the clock",
+      "about": "The Competitive Programming Division trains students to solve algorithm problems quickly, alone and in teams of three. Members learn a technique, practise it, then test it in a timed contest. The training leads to ETCPC, Ethiopia's university programming contest.",
+      "lead": "Firaol Kefeni",
+      "join": "Students qualify through an entrance contest. The 2026 final was held on March 8 and was open to every year of study.",
+      "topics": [
+        "Searching and sorting",
+        "Binary search",
+        "Stacks and queues",
+        "Lists and grids",
+        "Strings",
+        "Bit manipulation",
+        "Time and space complexity"
+      ],
+      "image": "cp-contest",
+      "alt": "Members thinking through a problem during a practice contest"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "kind": "division",
+      "logo": "",
+      "line": "Practises breaking into test systems, to learn how to protect real ones.",
+      "fun": "Finding how a system can be broken",
+      "about": "The Cybersecurity Division teaches students how attacks work, so that they can defend against them. Members practise in training environments and enter Capture the Flag contests, where teams race to find hidden weaknesses.",
+      "lead": "Ammar Sabit",
+      "join": "Students qualify through an entrance contest. The 2026 contest was held on May 2, and the top performers were accepted.",
+      "topics": [
+        "Web security",
+        "Network scanning",
+        "Database security",
+        "Password security",
+        "Cryptography",
+        "Digital forensics",
+        "Linux"
+      ],
+      "image": "cyber-night",
+      "alt": "Members solving challenges side by side during CTF Night"
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science",
+      "kind": "division",
+      "logo": "",
+      "line": "Builds machine learning models and teaches other members how they work.",
+      "fun": "Teaching a computer to find patterns",
+      "about": "The Data Science Division teaches students to work with data, from writing database queries to training neural networks. Members learn through workshops, bootcamps and a competition on real data.",
+      "lead": "Mikiyas Tadesse",
+      "join": "Students selected for the bootcamp can go on to join the division.",
+      "topics": [
+        "SQL",
+        "Machine learning pipelines",
+        "Neural networks",
+        "Sequence models",
+        "Computer vision",
+        "Face detection"
+      ],
+      "image": "data-team",
+      "alt": "Members with laptops around a table during a deep learning session"
+    },
+    {
+      "id": "capacity-building",
+      "name": "Capacity Building",
+      "kind": "division",
+      "logo": "",
+      "line": "Teaches first-year students to program and invites guest speakers.",
+      "fun": "Helping beginners learn to code",
+      "about": "The Capacity Building Division helps students who are new to programming. It runs tutorials that support university courses, a summer bootcamp, and talks with people who work in technology.",
+      "lead": "Ibrahim Kedir",
+      "join": "",
+      "topics": [
+        "Python for beginners",
+        "C++ for first-year students",
+        "Data structures and algorithms",
+        "Exam revision",
+        "Seminars and panels"
+      ],
+      "image": "cbd-seminar",
+      "alt": "A full room of students listening to a seminar"
+    },
+    {
+      "id": "social-media",
+      "name": "Social Media",
+      "kind": "division",
+      "logo": "",
+      "line": "Designs the posters, takes the photos and runs the club's channels.",
+      "fun": "Design, video and writing",
+      "about": "The Social Media Division shows people what the club is doing. Its members design posters, edit video, write posts and host live sessions.",
+      "lead": "Temkin Abdulmelik",
+      "join": "Students apply for a role, such as designer or video editor, and are interviewed.",
+      "topics": [
+        "Graphic design",
+        "Video editing",
+        "Writing posts",
+        "Hosting events"
+      ],
+      "image": "media-interviews",
+      "alt": "Applicants waiting with laptops during social media team interviews"
+    },
+    {
+      "id": "blockchain",
+      "name": "Blockchain Team",
+      "kind": "team",
+      "logo": "",
+      "line": "A smaller team that explores blockchain and Web3 development. One of its members, Israel Ashenafi, won a Telegram Creative Award in 2026.",
+      "fun": "",
+      "about": "The Blockchain Team explores blockchain and Web3 development. Members learn how blockchains work and build small applications on them. A team is smaller than a division.",
+      "lead": "",
+      "join": "Students apply, then build a project to earn a place.",
+      "topics": [
+        "Solidity",
+        "Testing with Foundry",
+        "Crypto wallets",
+        "Decentralised apps",
+        "Smart contract security"
+      ],
+      "image": "chain-build",
+      "alt": "A speaker explaining decentralised apps to a full room"
+    }
+  ],
+  "divisionWork": [
+    {
+      "id": "deve-1",
+      "division": "development",
+      "date": "December 2026",
+      "title": "First place at DevFest Addis",
+      "text": "Siham Kassim, Fetiya Yusuf, Temkin Abdulmelik and Lelo Mohamed won with Gebeya AI, a shopping assistant inside Telegram. More than 140 teams applied, 12 were chosen, and theirs won 50,000 birr.",
+      "image": "gebeya",
+      "alt": "Gebeya AI screens showing a buyer finding products"
+    },
+    {
+      "id": "deve-2",
+      "division": "development",
+      "date": "November 2026",
+      "title": "A bootcamp open to every ASTU student",
+      "text": "A two-month course from a first line of HTML to a complete web application, run with Capacity Building. Beginners were welcome, and applications closed within days because so many students applied.",
+      "image": "dev-talk",
+      "alt": "A member explaining a topic beside a projected slide"
+    },
+    {
+      "id": "deve-3",
+      "division": "development",
+      "date": "May 2026",
+      "title": "Bootcamp Management System",
+      "text": "Iman Ibrahim, Siham Yimam, Yabsira Andinet and Milkesa Taye built a system that tracks sessions, attendance, tasks and progress. It won the division's project showcase.",
+      "image": "dev-winners",
+      "alt": "The four winners of the project showcase with their certificate"
+    },
+    {
+      "id": "deve-4",
+      "division": "development",
+      "date": "",
+      "title": "ASTU colleges website",
+      "text": "The public website for the university's colleges, with their departments, programmes and news.",
+      "image": "colleges",
+      "alt": "Home page of the ASTU college portals"
+    },
+    {
+      "id": "comp-5",
+      "division": "competitive-programming",
+      "date": "October 2026",
+      "title": "Medals at the 11th ETCPC",
+      "text": "The national university contest came to ASTU on October 9 and 10. An ASTU team, P-Solvers, was the first to solve two of the problems.",
+      "image": "team",
+      "alt": "Nine medalists in front of the contest banner"
+    },
+    {
+      "id": "comp-6",
+      "division": "competitive-programming",
+      "date": "November and December 2026",
+      "title": "Four practice contests",
+      "text": "Members competed against each other on November 3, 10 and 17 and December 19.",
+      "image": "cp-lesson",
+      "alt": "A member teaching at the whiteboard"
+    },
+    {
+      "id": "comp-7",
+      "division": "competitive-programming",
+      "date": "December 2026",
+      "title": "Introduction to competitive programming",
+      "text": "A bootcamp for students outside the club, run with Capacity Building. It started on December 5 and covers algorithms, data structures and timed practice.",
+      "image": "cp-bootcamp",
+      "alt": "Students at the first weeks of the bootcamp"
+    },
+    {
+      "id": "cybe-8",
+      "division": "cybersecurity",
+      "date": "November 2026",
+      "title": "Third place in Ethio telecom's contest",
+      "text": "Ammar Sabit, Lina R and Sirajudin Seid won 400,000 birr in the hacking contest held for Cyber Security Awareness Month.",
+      "image": "ctf",
+      "alt": "The team on stage with a cheque for 400,000 birr"
+    },
+    {
+      "id": "cybe-9",
+      "division": "cybersecurity",
+      "date": "December 2026",
+      "title": "CTF Night",
+      "text": "An evening of security puzzles on December 17, open to beginners. The division later put the challenges online so anyone can try them.",
+      "image": "cyber-lab",
+      "alt": "Members working around a long table of laptops"
+    },
+    {
+      "id": "cybe-10",
+      "division": "cybersecurity",
+      "date": "June 2026",
+      "title": "Graduates take first and second at ICCA",
+      "text": "Girum Senay and Yonas Sisay, both former members, finished first and second in the contest at the International Conference on Cybersecurity in Addis Ababa.",
+      "image": "cyber-icca",
+      "alt": "Three members in front of the ICCA 2026 conference wall"
+    },
+    {
+      "id": "cybe-11",
+      "division": "cybersecurity",
+      "date": "April 2026",
+      "title": "Top two places at University CTF",
+      "text": "Keneni Asefa finished first. Bealprasim Demer and Meron Bahiru finished second.",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "data-12",
+      "division": "data-science",
+      "date": "December 2026",
+      "title": "A course in deep learning",
+      "text": "Members taught five sessions in a month, from how a neural network learns to finding faces and objects in photos.",
+      "image": "data-lecture",
+      "alt": "A member explaining how computers read images"
+    },
+    {
+      "id": "data-13",
+      "division": "data-science",
+      "date": "March to May 2026",
+      "title": "Data science bootcamp",
+      "text": "Students learned machine learning and finished with a project of their own. The closing ceremony brought in guest speakers from the industry.",
+      "image": "data-closing",
+      "alt": "Students at the bootcamp closing ceremony"
+    },
+    {
+      "id": "data-14",
+      "division": "data-science",
+      "date": "April 2026",
+      "title": "A competition on real data",
+      "text": "The division set a financial inclusion challenge on Zindi, a platform for data competitions, and opened it to everyone at ASTU.",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "data-15",
+      "division": "data-science",
+      "date": "November 2025",
+      "title": "A visit from the founder",
+      "text": "Girum Senay, who started the division, came back to talk about his work, together with machine learning engineer Yisak Bule.",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "capa-16",
+      "division": "capacity-building",
+      "date": "August and September 2026",
+      "title": "Python Fundamentals Bootcamp",
+      "text": "More than 450 students applied. The team read every application, invited 133 students to an entrance exam and chose 53 for three weeks of lessons.",
+      "image": "cbd-python",
+      "alt": "Students at a Python tutorial"
+    },
+    {
+      "id": "capa-17",
+      "division": "capacity-building",
+      "date": "December 2026",
+      "title": "ScholarXIV comes to campus",
+      "text": "The team behind ScholarXIV showed their product and answered questions from students.",
+      "image": "capacity-guest",
+      "alt": "A guest speaker in front of a ScholarXIV slide"
+    },
+    {
+      "id": "capa-18",
+      "division": "capacity-building",
+      "date": "November 2026",
+      "title": "Learning from the contest winners",
+      "text": "The security team that finished third in Ethio telecom's contest talked about how they prepared and answered questions.",
+      "image": "cbd-panel",
+      "alt": "Panelists talking in front of an audience"
+    },
+    {
+      "id": "capa-19",
+      "division": "capacity-building",
+      "date": "November and December 2026",
+      "title": "Exam revision",
+      "text": "Members ran revision sessions for first-year Python and second-year data structures, using past exam papers.",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "soci-20",
+      "division": "social-media",
+      "date": "October 2026",
+      "title": "Posters for ETCPC",
+      "text": "When the contest moved by one day, this poster told every team the new dates.",
+      "image": "poster-etcpc",
+      "alt": "Poster announcing that ETCPC 2026 moved by one day"
+    },
+    {
+      "id": "soci-21",
+      "division": "social-media",
+      "date": "October 2026",
+      "title": "The day before the contest",
+      "text": "One of a series of posters that took contestants from registration to contest day.",
+      "image": "poster-contest",
+      "alt": "Poster that reads Contest day tomorrow"
+    },
+    {
+      "id": "soci-22",
+      "division": "social-media",
+      "date": "December 2025",
+      "title": "New event hosts",
+      "text": "The division chose volunteer hosts from students who applied, judging their confidence and how clearly they spoke.",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "bloc-23",
+      "division": "blockchain",
+      "date": "November 2026",
+      "title": "Web3 buildathon",
+      "text": "Students learned how decentralised apps work, then built their own.",
+      "image": "chain-security",
+      "alt": "Members at a blockchain session with laptops"
+    },
+    {
+      "id": "bloc-24",
+      "division": "blockchain",
+      "date": "May 2026",
+      "title": "Bitcoin Pizza Day in Adama",
+      "text": "The community marked the first purchase ever made with bitcoin, two pizzas, by meeting for pizza in Adama.",
+      "image": "chain-pizza",
+      "alt": "Members together at an evening gathering"
+    },
+    {
+      "id": "bloc-25",
+      "division": "blockchain",
+      "date": "March 2026",
+      "title": "A free week of Solidity",
+      "text": "An online bootcamp on writing and testing smart contracts, open to students from every university.",
+      "image": "",
+      "alt": ""
+    }
+  ],
+  "achievements": [
+    {
+      "id": "devfest-addis-2026",
+      "title": "DevFest Addis 2026",
+      "result": "1st",
+      "year": "2026",
+      "who": "Team Divas",
+      "detail": "Built Gebeya AI, a shopping assistant for Telegram. More than 140 teams applied. Prize: 50,000 birr.",
+      "href": "https://t.me/GebeyaaAI_bot",
+      "linkText": "Try Gebeya AI",
+      "image": "devfest",
+      "alt": "First place certificate awarded to Team Divas"
+    },
+    {
+      "id": "ethio-telecom-capture-the-flag",
+      "title": "Ethio telecom hacking contest",
+      "result": "3rd",
+      "year": "2026",
+      "who": "Team CSEC-ASTU",
+      "detail": "Teams race to find security flaws in test systems, a format called Capture the Flag. Prize: 400,000 birr.",
+      "href": "/divisions/cybersecurity",
+      "linkText": "Meet the security team",
+      "image": "ctf",
+      "alt": "The CSEC ASTU team on stage with a cheque for 400,000 birr"
+    },
+    {
+      "id": "11th-etcpc",
+      "title": "11th ETCPC",
+      "result": "Host",
+      "year": "2026",
+      "who": "CSEC ASTU",
+      "detail": "Ethiopia's university programming contest. It is the route to ICPC, the world contest. Held at ASTU on October 9 and 10.",
+      "href": "/events#11th-etcpc",
+      "linkText": "See the event",
+      "image": "medals",
+      "alt": "ETCPC trophy surrounded by medals"
+    },
+    {
+      "id": "etcpc-problems-j-and-k",
+      "title": "Two problems at the 11th ETCPC",
+      "result": "First solve",
+      "year": "2026",
+      "who": "P-Solvers, ASTU",
+      "detail": "P-Solvers were the first team in the contest to solve problems J and K.",
+      "href": "/divisions/competitive-programming",
+      "linkText": "Meet our contest teams",
+      "image": "etcpc1",
+      "alt": "Two contestants at ETCPC 2026"
+    },
+    {
+      "id": "telegram-creative-awards",
+      "title": "Telegram Creative Awards",
+      "result": "Winner",
+      "year": "2026",
+      "who": "Israel Ashenafi",
+      "detail": "Won the Small Channel, Big Ideas category with the channel Atomic izzy.",
+      "href": "/divisions/blockchain",
+      "linkText": "Meet the blockchain team",
+      "image": "telegram",
+      "alt": "Telegram Creative Awards poster for Atomic izzy"
+    },
+    {
+      "id": "icpc-finalists",
+      "sample": true,
+      "title": "ICPC finalists",
+      "result": "Finalist",
+      "year": "Year",
+      "who": "Team names to add",
+      "detail": "Add the team names, years and rankings.",
+      "href": "",
+      "linkText": "",
+      "image": "",
+      "alt": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "astu-colleges-website",
+      "title": "ASTU colleges website",
+      "line": "Lists every college at ASTU with its departments, programmes, research and news.",
+      "by": "Development Division",
+      "href": "https://colleges.astu.edu.et",
+      "linkText": "Visit colleges.astu.edu.et",
+      "image": "colleges",
+      "alt": "Home page of the ASTU college portals"
+    },
+    {
+      "id": "gebeya-ai",
+      "title": "Gebeya AI",
+      "line": "Describe what you want to buy, in Amharic or English, and it finds matching products inside Telegram.",
+      "by": "Team Divas",
+      "href": "https://t.me/GebeyaaAI_bot",
+      "linkText": "Open the Telegram bot",
+      "image": "gebeya",
+      "alt": "Gebeya AI screens showing a buyer describing what they need and browsing results"
+    },
+    {
+      "id": "club-project",
+      "sample": true,
+      "title": "Club project",
+      "line": "Say what problem it solves, what you built and who uses it.",
+      "by": "Division name",
+      "href": "",
+      "linkText": "",
+      "image": "",
+      "alt": ""
+    }
+  ],
+  "stories": [
+    {
+      "id": "divas",
+      "title": "First place at DevFest Addis 2026",
+      "who": "Team Divas",
+      "text": "Siham Kassim, Fetiya Yusuf, Temkin Abdulmelik and Lelo Mohamed built Gebeya AI, an assistant for shopping inside Telegram. More than 140 teams applied, 12 took part, and theirs won.",
+      "image": "devfest",
+      "alt": "First place certificate awarded to Team Divas"
+    },
+    {
+      "id": "izzy",
+      "title": "An award for a small Telegram channel",
+      "who": "Israel Ashenafi",
+      "text": "Israel writes the channel Atomic izzy. It won the Small Channel, Big Ideas category at the Telegram Creative Awards 2026.",
+      "image": "telegram",
+      "alt": "Telegram Creative Awards poster for Atomic izzy"
+    },
+    {
+      "id": "ctf",
+      "title": "Third place in Ethio telecom's hacking contest",
+      "who": "Ammar Sabit, Lina R and Sirajudin Seid",
+      "text": "They competed as Team CSEC-ASTU during Cyber Security Awareness Month 2026 and won 400,000 birr.",
+      "image": "ctf",
+      "alt": "The CSEC ASTU team on stage with a cheque for 400,000 birr"
+    }
+  ],
+  "alumni": [
+    {
+      "id": "mukerem-ali",
+      "sample": true,
+      "name": "Mukerem Ali",
+      "role": "ICPC World Finalist",
+      "place": "Former president of CSEC ASTU",
+      "year": "",
+      "quote": "",
+      "href": "https://www.linkedin.com/in/mukerem-ali-7b1997147/",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "class-of-2019",
+      "sample": true,
+      "name": "Alumni name",
+      "role": "Software Engineer",
+      "place": "Company, Addis Ababa",
+      "year": "Class of 2019",
+      "quote": "One sentence on what the club gave them.",
+      "href": "",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "class-of-2021",
+      "sample": true,
+      "name": "Alumni name",
+      "role": "Security Analyst",
+      "place": "Company, Nairobi",
+      "year": "Class of 2021",
+      "quote": "One sentence on what the club gave them.",
+      "href": "",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "class-of-2020",
+      "sample": true,
+      "name": "Alumni name",
+      "role": "Data Scientist",
+      "place": "Company, Berlin",
+      "year": "Class of 2020",
+      "quote": "One sentence on what the club gave them.",
+      "href": "",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "id": "class-of-2018",
+      "sample": true,
+      "name": "Alumni name",
+      "role": "Startup Founder",
+      "place": "Company, Adama",
+      "year": "Class of 2018",
+      "quote": "One sentence on what the club gave them.",
+      "href": "",
+      "image": "",
+      "alt": ""
+    }
+  ],
+  "leaders": [
+    {
+      "id": "y-2026",
+      "year": "2026/27",
+      "members": [
+        {
+          "id": "club-president",
+          "name": "Milkessa Habtamu",
+          "role": "Club President",
+          "image": ""
+        },
+        {
+          "id": "vice-president",
+          "name": "Tofik Abdulkerim",
+          "role": "Vice President",
+          "image": ""
+        },
+        {
+          "id": "competitive-programming-head",
+          "name": "Firaol Kefeni",
+          "role": "Competitive Programming Head",
+          "image": ""
+        },
+        {
+          "id": "development-division-head",
+          "name": "Siham Kassim",
+          "role": "Development Division Head",
+          "image": ""
+        },
+        {
+          "id": "development-division-head-2",
+          "name": "Fetiya Yusuf",
+          "role": "Development Division Head",
+          "image": ""
+        },
+        {
+          "id": "cybersecurity-division-head",
+          "name": "Ammar Sabit",
+          "role": "Cybersecurity Division Head",
+          "image": ""
+        },
+        {
+          "id": "social-media-head",
+          "name": "Temkin Abdulmelik",
+          "role": "Social Media Head",
+          "image": ""
+        },
+        {
+          "id": "data-science-head",
+          "name": "Mikiyas Tadesse",
+          "role": "Data Science Head",
+          "image": ""
+        },
+        {
+          "id": "capacity-building-head",
+          "name": "Ibrahim Kedir",
+          "role": "Capacity Building Head",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "the-club-begins",
+      "sample": true,
+      "year": "2015",
+      "title": "The club starts",
+      "text": "A group of ASTU students begins meeting to learn programming together."
+    },
+    {
+      "id": "first-divisions",
+      "sample": true,
+      "year": "2017",
+      "title": "The first divisions",
+      "text": "Members split into groups, each focused on one skill."
+    },
+    {
+      "id": "first-contest-teams",
+      "sample": true,
+      "year": "2019",
+      "title": "The first contest teams",
+      "text": "ASTU teams start training for national programming contests."
+    },
+    {
+      "id": "learning-goes-online",
+      "sample": true,
+      "year": "2021",
+      "title": "Sessions move online",
+      "text": "Lessons and practice continue on Telegram and video."
+    },
+    {
+      "id": "astu-hosts-the-8th-etcpc",
+      "year": "2023",
+      "title": "ASTU hosts the 8th ETCPC",
+      "text": "Teams from universities across Ethiopia compete in Adama."
+    },
+    {
+      "id": "ai-hackathon-season",
+      "sample": true,
+      "year": "2025",
+      "title": "The first AI hackathons",
+      "text": "Development members build working chatbots in timed hackathons."
+    },
+    {
+      "id": "a-year-of-podiums",
+      "year": "2026",
+      "title": "Two prizes and a national contest",
+      "text": "First at DevFest Addis, third in Ethio telecom's hacking contest, and host of the 11th ETCPC."
+    }
+  ],
+  "moments": [
+    {
+      "id": "team",
+      "title": "Medals at ETCPC",
+      "note": "Nine medalists and the winners' trophy, in front of the contest banner.",
+      "image": "team",
+      "alt": "Nine medalists in front of the contest banner"
+    },
+    {
+      "id": "session",
+      "title": "An evening session",
+      "note": "It is dark outside, and people are still working through the exercises.",
+      "image": "session",
+      "alt": "Students with laptops around long tables at night"
+    },
+    {
+      "id": "etcpc2",
+      "title": "Three people, one computer",
+      "note": "Each team at ETCPC shares one computer, so two people plan while the third types.",
+      "image": "etcpc2",
+      "alt": "Three contestants at one computer during ETCPC 2026"
+    },
+    {
+      "id": "group",
+      "title": "A full room",
+      "note": "Members in one of our classrooms at ASTU. Not everyone fit in the frame.",
+      "image": "group",
+      "alt": "More than twenty members standing together in a classroom"
+    },
+    {
+      "id": "cheque",
+      "title": "The prize cheque",
+      "note": "Third place in Ethio telecom's hacking contest was worth 400,000 birr.",
+      "image": "cheque",
+      "alt": "A member holding the Ethio telecom prize cheque"
+    },
+    {
+      "id": "meetup",
+      "title": "More than one team",
+      "note": "The club sent several teams to the 2025 CyberShield contest. Two of them finished second and third.",
+      "image": "meetup",
+      "alt": "Members lined up together at a security contest"
+    },
+    {
+      "id": "lab2",
+      "title": "Working in the lab",
+      "note": "Members at the lab computers and on their own laptops during a session.",
+      "image": "lab2",
+      "alt": "Students working at a row of lab computers"
+    },
+    {
+      "id": "etcpc1",
+      "title": "Talking through a problem",
+      "note": "Two contestants compare ideas during the 11th ETCPC.",
+      "image": "etcpc1",
+      "alt": "Two contestants talking at ETCPC 2026"
+    },
+    {
+      "id": "alx",
+      "title": "Second place in 2025",
+      "note": "One of our security teams after the Ethiopia CyberShield Showdown.",
+      "image": "alx",
+      "alt": "Four members after finishing second"
+    }
+  ],
+  "life": [
+    {
+      "id": "game-nights",
+      "title": "Game Nights",
+      "text": "Regular evenings to play and meet people from other divisions."
+    },
+    {
+      "id": "seminars",
+      "title": "Seminars",
+      "text": "Speakers share what they do, and members ask questions."
+    },
+    {
+      "id": "sessions",
+      "title": "Division sessions",
+      "text": "Each division runs its own lessons and practice."
+    },
+    {
+      "id": "leadership",
+      "title": "Open leadership",
+      "text": "We record what members contribute, and keep leadership roles clear to everyone."
+    }
+  ],
+  "albums": [
+    {
+      "id": "etcpc-2026",
+      "title": "11th ETCPC",
+      "date": "October 2026",
+      "photos": [
+        {
+          "image": "medals",
+          "alt": "ETCPC trophy surrounded by medals",
+          "caption": ""
+        },
+        {
+          "image": "team",
+          "alt": "Nine medalists in front of the contest banner",
+          "caption": ""
+        },
+        {
+          "image": "etcpc1",
+          "alt": "Two contestants at ETCPC 2026",
+          "caption": ""
+        },
+        {
+          "image": "etcpc2",
+          "alt": "Three contestants at one computer while a volunteer looks on",
+          "caption": ""
+        },
+        {
+          "image": "etcpc3",
+          "alt": "Teams working at their computers during ETCPC 2026",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security contests",
+      "date": "2025 and 2026",
+      "photos": [
+        {
+          "image": "ctf",
+          "alt": "The CSEC ASTU team on stage with a cheque for 400,000 birr",
+          "caption": ""
+        },
+        {
+          "image": "cheque",
+          "alt": "A member holding the Ethio telecom prize cheque",
+          "caption": ""
+        },
+        {
+          "image": "meetup",
+          "alt": "Members lined up together at a security contest",
+          "caption": ""
+        },
+        {
+          "image": "alx",
+          "alt": "Four members at the Ethiopia CyberShield Showdown after finishing second",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "title": "Sessions and labs",
+      "date": "",
+      "photos": [
+        {
+          "image": "session",
+          "alt": "Students with laptops around long tables at night",
+          "caption": ""
+        },
+        {
+          "image": "lab2",
+          "alt": "Students working at a row of lab computers",
+          "caption": ""
+        },
+        {
+          "image": "lab",
+          "alt": "Students working in a classroom lab",
+          "caption": ""
+        },
+        {
+          "image": "group",
+          "alt": "More than twenty members standing together in a classroom",
+          "caption": ""
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "welcome-session",
+      "sample": true,
+      "title": "Welcome session",
+      "text": "New students meet each division and choose one to join.",
+      "place": "ASTU, Adama",
+      "start": "2027-01-16",
+      "time": "",
+      "dateText": "",
+      "photos": [],
+      "image": "group",
+      "alt": "More than twenty members standing together in a classroom"
+    },
+    {
+      "id": "division-demo-day",
+      "sample": true,
+      "title": "Division demo day",
+      "text": "Members show the projects they built this semester.",
+      "place": "ASTU, Adama",
+      "start": "2027-01-30",
+      "time": "",
+      "dateText": "",
+      "photos": [],
+      "image": "dev-talk",
+      "alt": "A member explaining a topic beside a projected slide"
+    },
+    {
+      "id": "company-tech-talk",
+      "sample": true,
+      "title": "Company tech talk",
+      "text": "An engineer from a partner company teaches a session. This slot is open.",
+      "place": "ASTU, Adama",
+      "start": "2027-02-13",
+      "time": "",
+      "dateText": "",
+      "photos": [],
+      "image": "capacity-talk",
+      "alt": "A speaker explaining a slide to the class"
+    },
+    {
+      "id": "scholarxiv-at-astu",
+      "title": "ScholarXIV at ASTU",
+      "text": "The ScholarXIV team showed their product and answered questions.",
+      "place": "",
+      "start": "2026-12-27",
+      "time": "",
+      "dateText": "",
+      "photos": [],
+      "image": "talk",
+      "alt": "Speaker at a laptop presenting ScholarXIV"
+    },
+    {
+      "id": "11th-etcpc",
+      "title": "11th ETCPC",
+      "text": "University teams from across Ethiopia competed for a place on the road to ICPC, the world contest.",
+      "place": "",
+      "start": "2026-10-09",
+      "time": "",
+      "dateText": "October 9–10, 2026",
+      "photos": [
+        {
+          "image": "team",
+          "alt": "Nine medalists in front of the contest banner",
+          "caption": ""
+        },
+        {
+          "image": "etcpc1",
+          "alt": "Two contestants at ETCPC 2026",
+          "caption": ""
+        },
+        {
+          "image": "etcpc2",
+          "alt": "Three contestants at one computer while a volunteer looks on",
+          "caption": ""
+        },
+        {
+          "image": "etcpc3",
+          "alt": "Teams working at their computers during ETCPC 2026",
+          "caption": ""
+        }
+      ],
+      "image": "medals",
+      "alt": "ETCPC trophy surrounded by medals on Ethiopian ribbons"
+    },
+    {
+      "id": "ethio-telecom-ctf",
+      "title": "Ethio telecom hacking contest",
+      "text": "Our security team finished third and won 400,000 birr.",
+      "place": "",
+      "start": "2026-11-01",
+      "time": "",
+      "dateText": "2026",
+      "photos": [
+        {
+          "image": "cheque",
+          "alt": "A member holding the Ethio telecom prize cheque",
+          "caption": ""
+        }
+      ],
+      "image": "ctf",
+      "alt": "The CSEC ASTU team on stage holding a cheque for 400,000 birr"
+    },
+    {
+      "id": "n-67422573-4950",
+      "sample": true,
+      "title": "nothing",
+      "text": "",
+      "place": "ASTU, Adama",
+      "start": "2027-01-07",
+      "time": "",
+      "dateText": "",
+      "photos": [],
+      "image": "photo-mybihoog3y4",
+      "alt": ""
+    },
+    {
+      "id": "n-bc3b28a6-f1a4",
+      "title": "nbnvchv",
+      "text": "",
+      "place": "ASTU, Adama",
+      "start": "2027-01-07",
+      "time": "",
+      "dateText": "",
+      "photos": [],
+      "image": "",
+      "alt": ""
+    }
+  ],
+  "pages": []
+}
