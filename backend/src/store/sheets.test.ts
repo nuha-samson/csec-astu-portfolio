@@ -63,3 +63,9 @@ test('robots, wrong emails and floods are stopped', async () => {
   assert.equal((await post({ email: 'nope' })).status, 400); assert.equal((await post({ website: 'spam' })).status, 200); assert.equal((await s.messages()).length, 0);
   for (let i = 0; i < 5; i++) assert.equal((await post({})).status, 200); assert.equal((await post({})).status, 429); assert.equal((await s.messages()).length, 5);
 });
+test('a server that cannot keep messages refuses them', async () => {
+  const s = sheetStore(google, null, fake().send), app = createApp(s, { online: true, temporary: true });
+  const r = await app.request('http://x/api/messages', { method: 'POST', body: JSON.stringify({ id: crypto.randomUUID(), name: 'A', email: 'a@b.co', message: 'Hello there' }) });
+  assert.equal(r.status, 503); assert.equal((await s.messages()).length, 0);
+  assert.equal((await app.request('http://x/api/status')).status, 200);
+});

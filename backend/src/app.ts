@@ -10,10 +10,10 @@ import { Content } from '../../shared/types/content';
 import { env, online } from './env';
 import type { Store } from './store/types';
 
-const fail = (status: 400 | 403 | 404 | 409 | 429, error: string) => new HTTPException(status, { message: error });
+const fail = (status: 400 | 403 | 404 | 409 | 429 | 503, error: string) => new HTTPException(status, { message: error });
 const Incoming = z.object({ id: z.uuid(), name: z.string().trim().min(1).max(120), email: z.email().max(200), message: z.string().trim().min(5).max(4000), website: z.string().max(200).default('') });
 
-export function createApp(store: Store, opt: { online: boolean } = { online }) {
+export function createApp(store: Store, opt: { online: boolean; temporary?: boolean } = { online }) {
   const app = new Hono(), hits = new Map<string, number[]>();
   let live: Content | null = null;
   const published = async () => (live ??= await store.published());
@@ -32,6 +32,8 @@ export function createApp(store: Store, opt: { online: boolean } = { online }) {
     return c.body(new Uint8Array(jpg), 200, { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' });
   });
   app.post('/api/messages', bodyLimit({ maxSize: 40_000 }), async (c) => {
+    // Render wipes its disk when the server sleeps. Refusing here lets the visitor keep the text and use email instead.
+    if (opt.temporary) throw fail(503, 'Messages cannot be kept yet. Please use email.');
     const r = Incoming.safeParse(await json(c)); if (!r.success) throw fail(400, 'Check your name, email and message, then send again.');
     const { website, ...m } = r.data; if (website) return c.json({ ok: true }); // only robots fill in the hidden field
     const who = c.req.header('x-forwarded-for')?.split(',')[0].trim() ?? 'here', now = Date.now(), recent = (k: string, ms: number) => (hits.get(k) ?? []).filter((t) => now - t < ms);
