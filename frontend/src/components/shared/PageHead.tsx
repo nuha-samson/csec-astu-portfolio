@@ -12,14 +12,12 @@ export function Sky({ shape, members, active, names = [], title }: { shape: stri
   return <div ref={box} className="sky" title={title}><canvas ref={canvas} aria-hidden="true" /><div aria-hidden="true" className="pointer-events-none">{names.map((n) => <span key={n} className="mate">{n}</span>)}</div></div>;
 }
 
-/** How every page opens: words on the left, its own object in the sky on the right. */
-export function PageHead({ title, text, shape, children }: { title: string; text?: string; shape: string; children?: ReactNode }) {
+/** How every page opens: the title, and a line about the page beside it. Only the home page has the drawing. */
+export function PageHead({ title, text, children }: { title: string; text?: string; children?: ReactNode }) {
   return (
-    <header className="page-head relative -mt-19 grid items-start pt-19 nav:min-h-[min(37rem,100svh)] nav:items-center">
-      <Sky shape={shape} />
-      <div className="wrap relative pt-8 pb-[min(18.5rem,70vw)] nav:py-8">
-        <div className="nav:w-[min(46vw,46rem)]"><h1 className="rise"><Rise text={title} /></h1>{text && <p className="mt-7 max-w-[30rem] text-[1.1rem] text-muted">{text}</p>}{children && <div className="mt-8">{children}</div>}</div>
-      </div>
+    <header className="wrap grid items-end gap-x-12 gap-y-6 pt-12 nav:grid-cols-[1.7fr_1fr] nav:pt-20">
+      <h1 className="rise max-w-[15em]"><Rise text={title} /></h1>{text && <p className="max-w-[30rem] text-[1.1rem] text-muted nav:justify-self-end nav:pb-2">{text}</p>}
+      {children && <div>{children}</div>}
     </header>
   );
 }

@@ -13,7 +13,7 @@ export default function Journey() {
   const { letter: l, belief, leaders } = useContent(), [year, setYear] = useState(''), team = leaders.find((y) => y.id === year) ?? leaders[0];
   return (
     <>
-      <PageHead title="Twelve years of students teaching students" text="How the club began, what we believe and who runs it today." shape="journey" />
+      <PageHead title="Twelve years of students teaching students" text="How the club began, what we believe and who runs it today." />
       <section id="letter" className="wrap section grid items-center gap-x-[clamp(2rem,7vw,7rem)] gap-y-12 nav:grid-cols-[1.35fr_1fr]">
         <div><h2>{l.title}</h2><p className="lede mt-7 max-w-[40rem]">{l.lead}</p>{l.body.split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i} className="mt-4 max-w-[38rem] text-muted">{p}</p>)}<p className="mt-7"><strong className="font-medium">{l.name}</strong><span className="block text-muted">{l.role} {l.sample && '(draft letter, not approved yet)'}</span></p></div>
         <Face name={l.image} alt={l.name} className="mx-auto w-[min(70vw,19rem)] outline outline-offset-14 outline-accent" />

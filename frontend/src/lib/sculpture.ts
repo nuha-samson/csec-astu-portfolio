@@ -1,6 +1,5 @@
 /**
- * Dot sculptures: 500 points in 3D, turned slowly and by the mouse, drawn on a plain canvas.
- * Each page opens with one of its own.
+ * The planet on the home page: 500 points in 3D, turned slowly and by the mouse, drawn on a plain canvas.
  */
 type V = [number, number, number];
 type Shape = { at: V[]; tilt: number; turn?: number; spin?: number; lit?: (i: number) => boolean; dim?: boolean; scale?: number; wave?: boolean; planet?: boolean };
@@ -9,23 +8,10 @@ const TAU = Math.PI * 2, still = matchMedia('(prefers-reduced-motion: reduce)').
 function globe(n: number, r = 1, c: V = [0, 0, 0]): V[] {
   return Array.from({ length: n }, (_, i) => { const y = n < 2 ? 0 : 1 - (i / (n - 1)) * 2, s = Math.sqrt(1 - y * y), a = i * 2.39996; return [c[0] + Math.cos(a) * s * r, c[1] + y * r, c[2] + Math.sin(a) * s * r]; });
 }
-const ring = (n: number, r: number, c: V, flat: boolean): V[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU * 25, b = (i / n) * TAU, q = r + Math.cos(a) * 0.13, u = Math.cos(b) * q, v = Math.sin(b) * q, w = Math.sin(a) * 0.13; return flat ? [c[0] + u, c[1] + w, c[2] + v] : [c[0] + u, c[1] + v, c[2] + w]; });
 
 const PAGE: Record<string, (n: number) => Shape> = {
   // one dot for every member so far
   home: (n) => ({ at: globe(n), tilt: 0.38, spin: 0.055, planet: true }),
-  // a year for every turn
-  journey: (n) => ({ tilt: 0.15, turn: 0.5, spin: 0.25, at: Array.from({ length: n }, (_, i) => { const p = i / n, a = p * TAU * 12; return [Math.cos(a) * 0.62, 1.15 - p * 2.3, Math.sin(a) * 0.62]; }) }),
-  // six divisions, one club
-  divisions: (n) => { const m = Math.floor(n / 6); return { tilt: 0.5, spin: 0.16, at: Array.from({ length: 6 }, (_, k) => globe(k === 5 ? n - m * 5 : m, 0.33, [Math.cos((k / 6) * TAU) * 0.88, 0, Math.sin((k / 6) * TAU) * 0.88])).flat(), lit: (i) => Math.floor(i / m) === 0 }; },
-  // a podium
-  work: (n) => { const out: V[] = [], W = 6, bars = [[-1, 9], [0, 14], [1, 6]], all = bars.reduce((s, b) => s + b[1], 0) * W * 4; for (const [x, h] of bars) for (let y = 0; y < h; y++) for (let s = 0; s < 4; s++) for (let j = 0; j < W; j++) { const u = (j / W - 0.5) * 0.62; const [px, pz] = s === 0 ? [u, -0.31] : s === 1 ? [0.31, u] : s === 2 ? [-u, 0.31] : [-0.31, -u]; out.push([x * 0.68 + px, 0.85 - y * 0.125, pz]); } const mid = 9 * W * 4, end = mid + 14 * W * 4; return { tilt: 0.38, turn: 0.6, spin: 0.14, at: out.slice(0, Math.max(n, all)), lit: (i) => i >= mid && i < end }; },
-  // the club, and the people still in its orbit
-  community: (n) => { const c = Math.round(n * 0.55); return { tilt: 0.42, spin: 0.18, at: [...globe(c, 0.6), ...Array.from({ length: n - c }, (_, i): V => { const b = i % 3, a = (i / (n - c)) * TAU * 3, r = 1.05 + b * 0.07; return [Math.cos(a) * r, Math.sin(a) * r * (b - 1) * 0.55, Math.sin(a) * r]; })], lit: (i) => i >= c }; },
-  // a month of days
-  events: (n) => { const per = Math.floor(n / 35), days = [9, 17, 26]; return { tilt: 0.95, turn: -0.5, spin: 0, wave: true, at: Array.from({ length: per * 35 }, (_, i) => { const d = Math.floor(i / per), a = (i % per) * 2.39996, r = Math.sqrt((i % per) / per) * 0.12; return [((d % 7) - 3) * 0.36 + Math.cos(a) * r, days.includes(d) ? -0.32 : 0, (Math.floor(d / 7) - 2) * 0.36 + Math.sin(a) * r]; }), lit: (i) => days.includes(Math.floor(i / per)) }; },
-  // two rings, linked
-  partner: (n) => { const h = Math.floor(n / 2); return { tilt: 0.45, spin: 0.22, at: [...ring(h, 0.62, [-0.34, 0, 0], false), ...ring(n - h, 0.62, [0.34, 0, 0], true)], lit: (i) => i >= h }; },
 };
 
 function mount(canvas: HTMLCanvasElement, shapes: Shape[], opt: { active?: number; scene?: () => number; frame?: (cx: number, cy: number, size: number, t: number) => void; place: (w: number, h: number) => [number, number, number] }) {
@@ -86,6 +72,9 @@ function mount(canvas: HTMLCanvasElement, shapes: Shape[], opt: { active?: numbe
   return () => { end.abort(); ro.disconnect(); io.disconnect(); seen = false; cancelAnimationFrame(raf); };
 }
 
+/** Where each division's name sits on the planet, in the order of the menu. Measured from its middle; 1 is its edge. */
+const SPOTS = [[-0.3, -0.76], [-0.57, -0.52], [0.02, -0.5], [-0.8, -0.22], [-0.64, 0.1], [0, -0.02], [-0.24, -0.26]];
+
 /** Draws a page's object in the sky and returns a function that stops it. */
 export function sculpture(c: HTMLCanvasElement, name: string, opt: { members?: number; active?: number; mates?: HTMLElement[] } = {}) {
   const make = PAGE[name]; if (!make) return () => {};
@@ -96,7 +85,7 @@ export function sculpture(c: HTMLCanvasElement, name: string, opt: { members?: n
       if (name === 'home') { if (!wide) { const r = Math.min(w * 0.54, h * 0.62); return [w * 0.64, r * 1.36, r]; } const r = w * 0.33; return [w * 0.85, r * 1.05 + 92, r]; }
       const r = wide ? Math.min(w * 0.19, h * 0.34) : Math.min(w, h) * 0.36; return [wide ? w * 0.74 : w / 2, wide ? h * 0.54 : h / 2, r];
     },
-    // two members, named, moving slowly over the planet
-    frame: (cx, cy, size, t) => opt.mates?.forEach((m, i) => { const a = -2.75 + Math.sin(t * 0.00011 + i * 2.6) * 0.32 + i * 0.75, r = size * (0.62 + i * 0.12); m.style.transform = `translate(${cx + Math.cos(a) * r}px, ${cy + Math.sin(a) * r}px)`; }),
+    // the divisions, named, drifting slowly over the planet
+    frame: (cx, cy, size, t) => opt.mates?.forEach((m, i) => { const [x, y] = SPOTS[i % SPOTS.length]; m.style.transform = `translate(${cx + (x + Math.sin(t * 0.0003 + i * 2.6) * 0.025) * size}px, ${cy + (y + Math.cos(t * 0.00023 + i * 1.7) * 0.018) * size}px)`; }),
   });
 }
