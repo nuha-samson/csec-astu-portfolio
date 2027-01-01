@@ -35,12 +35,12 @@ export default function Partner() {
   return (
     <>
       <PageHead title="Write to the club" text={settings.partnerIntro} />
-      <div className="wrap mt-14 grid gap-x-[clamp(3rem,7vw,7rem)] gap-y-16 nav:mt-20 nav:grid-cols-[1.15fr_1fr]">
+      <div className="wrap mt-14 grid gap-x-[clamp(3rem,7vw,7rem)] gap-y-16 nav:mt-20 nav:grid-cols-[1fr_1.15fr]">
       <div>
       {state === 'sent' ? (
         <div role="status" className="max-w-[34rem] border-t border-accent pt-6"><p className="lede flex items-start gap-3"><LuCheck aria-hidden className="mt-1 shrink-0 text-accent" />We got your message. We will reply to {d.email}.</p><button type="button" onClick={() => { setD({ ...d, message: '' }); setState('ready'); }} className="link mt-5">Send another message</button></div>
       ) : (
-        <form onSubmit={send} className="grid max-w-[34rem] gap-5">
+        <form onSubmit={send} className="grid gap-5">
           <div className="grid gap-5 sm:grid-cols-2"><label>Your name<input required maxLength={120} autoComplete="name" value={d.name} onChange={put('name')} className={box} /></label><label>Your email<input required type="email" maxLength={200} autoComplete="email" value={d.email} onChange={put('email')} className={box} /></label></div>
           <label>Your message<textarea required minLength={5} maxLength={4000} rows={6} value={d.message} onChange={put('message')} className={`${box} resize-y`} /></label>
           <label className="sr-only" aria-hidden="true">Leave this empty<input tabIndex={-1} autoComplete="off" value={d.website} onChange={put('website')} /></label>
@@ -49,7 +49,7 @@ export default function Partner() {
         </form>
       )}
       </div>
-      <aside aria-labelledby="why" className="nav:border-l nav:border-line nav:pl-[clamp(2rem,4.5vw,4.5rem)]"><h2 id="why" className="text-[clamp(1.7rem,2.5vw,2.4rem)]">Why partner with us?</h2>
+      <aside aria-labelledby="why" className="nav:order-first nav:border-r nav:border-line nav:pr-[clamp(2rem,4.5vw,4.5rem)]"><h2 id="why" className="text-[clamp(1.7rem,2.5vw,2.4rem)]">Why partner with us?</h2>
         <dl className="mt-8 grid gap-7">{WHY(stats.find((s) => s.id === 'active-members')?.value).map(([t, p]) => <div key={t}><dt className="text-[1.2rem] tracking-tight">{t}</dt><dd className="mt-1.5 max-w-[32rem] text-muted">{p}</dd></div>)}</dl></aside>
       </div>
     </>
