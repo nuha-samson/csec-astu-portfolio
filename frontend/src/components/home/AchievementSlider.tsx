@@ -6,7 +6,7 @@ import { place as result } from '@/lib/words';
 import type { Achievement } from '@shared/types/content';
 
 /** The photo in the middle stands in front; its neighbours tilt back into the dark on either side. */
-export function AchievementSlider({ items }: { items: Achievement[] }) {
+export function AchievementSlider({ items, details }: { items: Achievement[]; details?: boolean }) {
   const [at, setAt] = useState(0), still = useReducedMotion(), n = items.length;
   if (!n) return null;
   const now = Math.min(at, n - 1), go = (by: number) => setAt((now + by + n) % n);
@@ -35,7 +35,8 @@ export function AchievementSlider({ items }: { items: Achievement[] }) {
           );
         })}
       </motion.div>
-      <div className="mt-7 flex items-center justify-center gap-5">
+      {details && <div key={items[now].id} aria-live="polite" className="arrive mx-auto mt-7 min-h-24 max-w-[38rem] text-center"><p className="text-[1.1rem]">{items[now].detail}</p>{items[now].who && <p className="mt-1.5 text-muted">{items[now].who}</p>}</div>}
+      <div className={`${details ? 'mt-3' : 'mt-7'} flex items-center justify-center gap-5`}>
         <button type="button" aria-label="Previous achievement" onClick={() => go(-1)} className="grid size-12 place-items-center hover:text-accent"><LuChevronLeft aria-hidden className="size-7" /></button>
         <p role="status" className="min-w-16 text-center text-muted">{now + 1} of {n}</p>
         <button type="button" aria-label="Next achievement" onClick={() => go(1)} className="grid size-12 place-items-center hover:text-accent"><LuChevronRight aria-hidden className="size-7" /></button>
