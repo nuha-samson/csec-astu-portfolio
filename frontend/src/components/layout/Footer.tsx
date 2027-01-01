@@ -33,8 +33,8 @@ export function Footer({ joined }: { joined: boolean }) {
     <footer className={`relative bg-ground text-night ${joined ? '-mt-px' : 'mt-24'}`}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-7">
         <Logo className="w-14" />
-        <a href={s.mapUrl} className="flex items-start gap-2.5 text-night-muted hover:text-night-accent"><LuMapPin aria-hidden className="mt-1 size-5 shrink-0" /><span>{s.location}</span></a>
-        <ul className="-mx-2.5 flex">{icons.filter(([h]) => h).map(([h, l, Icon]) => <li key={l}><a href={h} aria-label={l} title={l} className="grid size-12 place-items-center hover:text-night-accent focus-visible:outline-night-accent"><Icon aria-hidden className="size-5.5" /></a></li>)}</ul>
+        <a href={s.mapUrl} target="_blank" rel="noopener" className="flex items-start gap-2.5 text-night-muted hover:text-night-accent"><LuMapPin aria-hidden className="mt-1 size-5 shrink-0" /><span>{s.location}</span></a>
+        <ul className="-mx-2.5 flex">{icons.filter(([h]) => h).map(([h, l, Icon]) => <li key={l}><a href={h} target="_blank" rel="noopener" aria-label={l} title={l} className="grid size-12 place-items-center hover:text-night-accent focus-visible:outline-night-accent"><Icon aria-hidden className="size-5.5" /></a></li>)}</ul>
       </div>
     </footer>
   );
