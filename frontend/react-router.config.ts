@@ -6,7 +6,7 @@ export default {
   appDirectory: 'src/app',
   ssr: false,
   prerender: [
-    '/', '/journey', '/work', '/community', '/community/stories', '/community/alumni', '/community/gallery', '/community/life', '/events', '/partner',
+    '/', '/journey', '/work', '/community', '/community/stories', '/community/alumni', '/community/gallery', '/events', '/partner',
     ...content.divisions.map((d) => `/divisions/${d.id}`),
     ...(content.pages as { slug: string; hidden?: boolean }[]).filter((p) => !p.hidden).map((p) => `/${p.slug}`),
   ],
