@@ -14,14 +14,14 @@ export function AchievementSlider({ items, details }: { items: Achievement[]; de
   const key = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
   return (
     <div role="group" aria-roledescription="carousel" aria-label="Achievements" onKeyDown={key} className="mx-[calc(50%-50vw)] overflow-x-clip px-5 pb-1">
-      <motion.div className="relative mx-auto aspect-[4/3.6] w-full max-w-[72rem] touch-pan-y [perspective:1500px] sm:aspect-[16/6.6]" onPanEnd={(_, p) => { if (Math.abs(p.offset.x) > 45 && Math.abs(p.offset.x) > Math.abs(p.offset.y)) go(p.offset.x < 0 ? 1 : -1); }}>
+      <motion.div className="relative mx-auto aspect-[4/3.7] w-full max-w-[104rem] touch-pan-y [perspective:1500px] sm:aspect-[16/6.4] sm:max-h-[44rem]" onPanEnd={(_, p) => { if (Math.abs(p.offset.x) > 45 && Math.abs(p.offset.x) > Math.abs(p.offset.y)) go(p.offset.x < 0 ? 1 : -1); }}>
         {items.map((a, i) => {
           const o = place(i), front = o === 0, side = Math.abs(o) === 1;
           return (
             <motion.article key={a.id} aria-hidden={!front} initial={false} style={{ zIndex: 10 - Math.abs(o) }}
               animate={{ x: `${-50 + Math.max(-2, Math.min(2, o)) * 62}%`, z: front ? 0 : -220, rotateY: Math.max(-1, Math.min(1, o)) * -26, opacity: front || side ? 1 : 0, transitionEnd: { visibility: front || side ? 'visible' : 'hidden' } }}
               transition={still ? { duration: 0 } : { type: 'spring', stiffness: 150, damping: 24, opacity: { duration: 0.35 } }}
-              className={`absolute top-0 left-1/2 h-full w-[84%] select-none sm:w-[60%] ${front || side ? '!visible' : 'pointer-events-none'}`}>
+              className={`absolute top-0 left-1/2 h-full w-[92%] select-none sm:w-[66%] ${front || side ? '!visible' : 'pointer-events-none'}`}>
               <div className="relative h-full overflow-hidden bg-ground text-night outline outline-white/15 shadow-[0_30px_70px_rgb(5_12_35/.35)]">
                 {a.image && <Picture name={a.image} alt={front ? a.alt : ''} className="absolute inset-0 size-full object-[50%_30%]" />}
                 <div className="absolute inset-0 bg-linear-to-t from-[#050b1e] via-[#050b1e]/45 via-40% to-transparent to-75%" />
