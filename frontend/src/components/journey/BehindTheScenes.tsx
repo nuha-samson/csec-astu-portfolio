@@ -1,26 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
-import { LuArrowRight, LuChevronLeft, LuChevronRight } from 'react-icons/lu';
+import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
+import { useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Section } from '@/components/shared/Section';
-import { Button, Picture } from '@/components/ui';
+import { Picture } from '@/components/ui';
 import { useContent } from '@/lib/content';
+import { offset, useSwipe } from '@/lib/hooks';
 
-/** A photo story: arrows on the photo, a button beside it and the other photos underneath, so nobody has to guess. */
+const WHERE = ['before', 'prev', 'now', 'next', 'after'];
+/** One photo stands in front with its story beside it; its neighbours wait, dimmed, at the edges. Slide, drag, press or use the arrow keys. */
 export function BehindTheScenes() {
-  const { moments } = useContent(), [at, setAt] = useState(0), strip = useRef<HTMLUListElement>(null), n = moments.length, start = useRef(0);
-  const now = Math.min(at, n - 1), m = moments[now], go = (by: number) => setAt((now + by + n) % n);
-  useEffect(() => { const s = strip.current, t = s?.children[now] as HTMLElement | undefined; if (s && t) s.scrollTo({ left: t.offsetLeft - s.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' }); }, [now]);
+  const { moments } = useContent(), [at, setAt] = useState(0), n = moments.length, now = Math.min(at, n - 1), m = moments[now];
+  const go = (by: number) => setAt((now + by + n) % n), { dx, bind } = useSwipe(go);
   if (!m) return null;
-  const arrow = 'absolute top-1/2 grid size-13 -translate-y-1/2 place-items-center rounded-full bg-white text-[#0a1530] shadow-lg transition hover:scale-108';
+  const key = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+  const round = 'grid size-12 place-items-center rounded-full border border-muted/60 hover:border-accent hover:text-accent';
   return (
     <Section id="behind" title="Behind the scenes" note={`${n} photos from our sessions and contests.`}>
-      <div className="grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-7 nav:grid-cols-[1.5fr_1fr]">
-        <div className="relative touch-pan-y" onPointerDown={(e) => { start.current = e.clientX; }} onPointerUp={(e) => { const d = e.clientX - start.current; if (Math.abs(d) > 45) go(d < 0 ? 1 : -1); }}>
-          <Picture key={m.image} name={m.image} alt={m.alt} className="aspect-[3/2] w-full" />
-          {n > 1 && <><button type="button" aria-label="Previous photo" onClick={() => go(-1)} className={`${arrow} left-3 sm:left-5`}><LuChevronLeft className="size-6" /></button><button type="button" aria-label="Show the next photo" onClick={() => go(1)} className={`${arrow} right-3 sm:right-5`}><LuChevronRight className="size-6" /></button></>}
+      <div role="group" aria-roledescription="carousel" aria-label="Behind the scenes" onKeyDown={key} className="mx-[calc(50%-50vw)] overflow-x-clip px-[calc(50vw-50%)]">
+        <div {...bind} data-pulled={dx !== 0 || undefined} style={{ '--dx': `${dx}px` } as CSSProperties} className="spot touch-pan-y cursor-grab select-none active:cursor-grabbing">
+          {moments.map((p, i) => { const o = offset(i, now, n), side = Math.abs(o) === 1; return (
+            <figure key={p.id} data-at={WHERE[Math.max(-2, Math.min(2, o)) + 2]} aria-hidden={o !== 0} className="spot-card">
+              <Picture name={p.image} alt={o === 0 ? p.alt : ''} className="min-h-0 w-full flex-1" />
+              {side && <><figcaption className="hidden truncate pt-3 nav:block">{p.title}</figcaption><button type="button" tabIndex={-1} aria-label={`Show ${p.title}`} onClick={() => go(o)} className="absolute inset-0 size-full" /></>}
+            </figure>
+          ); })}
+          <div key={m.id} aria-live="polite" className="spot-text"><p className="text-muted">{now + 1} of {n}</p><h3 className="mt-2 text-[clamp(1.5rem,2vw,2rem)] font-light">{m.title}</h3><p className="mt-3 text-muted">{m.note}</p></div>
         </div>
-        <div className="nav:min-h-72"><p role="status" className="text-muted">{now + 1} of {n}</p><h3 className="mt-2 text-[clamp(1.6rem,2.6vw,2.4rem)] font-light">{m.title}</h3><p className="mt-3 max-w-md text-muted">{m.note}</p>{n > 1 && <Button onClick={() => go(1)} className="mt-7"><span className="inline-flex items-center gap-2.5">Next photo<LuArrowRight aria-hidden /></span></Button>}</div>
+        {n > 1 && <div className="mt-8 flex items-center justify-center gap-5">
+          <button type="button" aria-label="Previous photo" onClick={() => go(-1)} className={round}><LuChevronLeft aria-hidden className="size-6" /></button>
+          <div className="flex">{moments.map((p, i) => <button key={p.id} type="button" aria-label={`Show ${p.title}`} aria-current={i === now} onClick={() => setAt(i)} className="group grid h-11 min-w-5 place-items-center"><span className="block h-2 w-2 rounded-full bg-muted/50 transition-all duration-300 group-hover:bg-ink group-aria-[current=true]:w-6 group-aria-[current=true]:bg-accent" /></button>)}</div>
+          <button type="button" aria-label="Next photo" onClick={() => go(1)} className={round}><LuChevronRight aria-hidden className="size-6" /></button>
+        </div>}
       </div>
-      <ul ref={strip} className="relative mt-6 flex gap-2.5 overflow-x-auto pb-2 [scrollbar-width:thin]">{moments.map((p, i) => <li key={p.id} className="shrink-0"><button type="button" aria-label={`Show ${p.title}`} aria-current={i === now} onClick={() => setAt(i)} className="block border-b-3 border-transparent pb-1.5 opacity-60 transition hover:opacity-100 aria-[current=true]:border-accent aria-[current=true]:opacity-100"><Picture name={p.image} alt="" className="h-16 w-24 sm:h-20 sm:w-30" /></button></li>)}</ul>
     </Section>
   );
 }
