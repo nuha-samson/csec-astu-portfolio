@@ -67,4 +67,3 @@ All of this is free and needs no payment card. Use accounts the club owns.
 4. **Google script:** follow the notes at the top of `docs/google-script.gs`.
 5. **Render:** New > Blueprint and choose the repository. It creates both the server (`csec-astu-server`) and the website (`csec-astu-site`). Fill in the values from `.env.example`: the `VITE_` ones on the website, the rest on the server.
 6. **Connect them:** once both have addresses, check that `VITE_API_URL` is the server's address and `VITE_SITE_URL` and `SITE_ORIGIN` are the website's. After changing a `VITE_` value, deploy the website again.
-7. **Check it:** stop the server on Render and open the site. It must still work, and a test message must arrive in the private sheet.
