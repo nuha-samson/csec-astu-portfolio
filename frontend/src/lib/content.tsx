@@ -40,11 +40,14 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 }
 
 const shown = <T extends { hidden?: boolean }>(list: T[]) => list.filter((x) => !x.hidden);
+/** The order divisions are shown in everywhere. A new one goes at the end. */
+const ORDER = ['competitive-programming', 'development', 'cybersecurity', 'data-science', 'capacity-building', 'social-media', 'blockchain'];
+const turn = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
 /** Site content with hidden items already removed. */
 export function useContent() {
   const c = useContext(Ctx);
   return useMemo(() => {
-    const divisions = shown(c.divisions);
+    const divisions = shown(c.divisions).sort((a, b) => turn(a.id) - turn(b.id));
     return {
       ...c, all: divisions, divisions: divisions.filter((d) => d.kind === 'division'), teams: divisions.filter((d) => d.kind === 'team'), divisionWork: shown(c.divisionWork),
       achievements: shown(c.achievements), projects: shown(c.projects), stories: shown(c.stories), alumni: shown(c.alumni), leaders: shown(c.leaders).map((y) => ({ ...y, members: shown(y.members) })).filter((y) => y.members.length),
