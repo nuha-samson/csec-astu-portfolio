@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { FaLinkedinIn } from 'react-icons/fa6';
 import { BehindTheScenes } from '@/components/journey/BehindTheScenes';
 import { Timeline } from '@/components/journey/Timeline';
 import { PageHead } from '@/components/shared/PageHead';
@@ -8,6 +9,9 @@ import { useContent } from '@/lib/content';
 import { seo } from '@/lib/seo';
 
 export const meta = () => seo('Our Journey', 'Who CSEC ASTU is, what the club believes, the students who run it, and its history at Adama Science and Technology University.');
+
+/** Opens their LinkedIn, once we have the link. */
+const Person = ({ href, children }: { href?: string; children: ReactNode }) => (href ? <a href={href} target="_blank" rel="noreferrer" className="block w-fit hover:text-accent">{children}<span className="sr-only">, on LinkedIn</span></a> : <>{children}</>);
 
 export default function Journey() {
   const { letter: l, belief, leaders } = useContent(), [year, setYear] = useState(''), team = leaders.find((y) => y.id === year) ?? leaders[0];
@@ -23,7 +27,7 @@ export default function Journey() {
       <section id="belief" className="wrap section"><h2 className="text-lg font-normal tracking-normal text-muted">What we believe</h2><p className="mt-4 max-w-[24em] text-[clamp(1.7rem,3.6vw,3.5rem)] leading-[1.18] font-light tracking-[-.04em] text-balance">{belief}</p></section>
       {team && <Section id="team" title="Who runs the club" note="Every lead is a student at ASTU.">
         {leaders.length > 1 && <label className="mb-10 inline-flex items-center gap-3 text-muted">Year<select value={team.id} onChange={(e) => setYear(e.target.value)} className="min-h-11 border border-line bg-bg px-3 text-ink">{leaders.map((y) => <option key={y.id} value={y.id}>{y.year}</option>)}</select></label>}
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 nav:grid-cols-5">{team.members.map((m) => <li key={m.id}><Face name={m.image} className="w-28 sm:w-32" /><h3 className="mt-4 text-lg">{m.name}</h3><p className="text-[1rem] leading-snug text-muted">{m.role} {m.sample && <Sample />}</p></li>)}</ul>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 nav:grid-cols-5">{team.members.map((m) => <li key={m.id}><Person href={m.href}><Face name={m.image} className="w-28 sm:w-32" /><h3 className="mt-4 text-lg">{m.name}{m.href && <FaLinkedinIn aria-hidden className="ml-2 inline size-4 align-[-.1em] text-accent" />}</h3></Person><p className="text-[1rem] leading-snug text-muted">{m.role} {m.sample && <Sample />}</p></li>)}</ul>
       </Section>}
     </>
   );
