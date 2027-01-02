@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { LuCheck } from 'react-icons/lu';
 import { useSearchParams } from 'react-router';
 import { PageHead } from '@/components/shared/PageHead';
@@ -15,16 +15,14 @@ const WHY = (members?: number): [string, string][] => [
   ['We know how to host', 'In October 2026, university teams from across Ethiopia came to Adama for the 11th ETCPC. If you have an event in mind, we have done the hard parts before.'],
   ['A little goes a long way', 'We are students, and we run all of this between classes. Tell us what you care about, and we will tell you honestly what it would make possible.'],
 ];
-const START: Record<string, string> = { sponsoring: 'We would like to sponsor the club. ', interns: 'We would like to offer internships to your members. ' };
+const START: Record<string, string> = { sponsoring: 'We would like to sponsor the club.', interns: 'We would like to offer internships to your members.' };
 const box = 'mt-2 block w-full border border-muted/60 bg-bg/70 px-4 py-3.5 hover:border-ink focus:border-accent';
 
 export default function Partner() {
   const { settings, stats, all } = useContent(), [query] = useSearchParams(), about = query.get('about') ?? '', division = all.find((d) => d.id === query.get('division'));
-  const start = about === 'sponsoring' && division ? `We would like to sponsor the ${division.name}${division.kind === 'division' ? ' division' : ''}. ` : START[about], filled = useRef('');
+  const start = about === 'sponsoring' && division ? `We would like to sponsor the ${division.name}${division.kind === 'division' ? ' division' : ''}.` : START[about] ?? START.sponsoring;
   const [d, setD] = useState({ name: '', email: '', message: '', website: '' }), [state, setState] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready'), [why, setWhy] = useState('');
   useEffect(wake, []);
-  // Only replaces a first line we wrote, never the visitor's own words.
-  useEffect(() => { if (!start) return; const old = filled.current; filled.current = start; setD((o) => (o.message === '' || o.message === old ? { ...o, message: start } : o)); }, [start]);
   const put = (k: keyof typeof d) => (e: { target: { value: string } }) => setD({ ...d, [k]: e.target.value });
   const mail = `mailto:${settings.email}?subject=${encodeURIComponent('Message for CSEC ASTU')}&body=${encodeURIComponent(`${d.message}\n\n${d.name}\n${d.email}`)}`;
   async function send(e: FormEvent) {
@@ -42,7 +40,7 @@ export default function Partner() {
       ) : (
         <form onSubmit={send} className="grid gap-5">
           <div className="grid gap-5 sm:grid-cols-2"><label>Your name<input required maxLength={120} autoComplete="name" value={d.name} onChange={put('name')} className={box} /></label><label>Your email<input required type="email" maxLength={200} autoComplete="email" value={d.email} onChange={put('email')} className={box} /></label></div>
-          <label>Your message<textarea required minLength={5} maxLength={4000} rows={6} value={d.message} onChange={put('message')} className={`${box} resize-y`} /></label>
+          <label>Your message<textarea required minLength={5} maxLength={4000} rows={6} placeholder={`For example: ${start}`} value={d.message} onChange={put('message')} className={`${box} resize-y placeholder:text-muted`} /></label>
           <label className="sr-only" aria-hidden="true">Leave this empty<input tabIndex={-1} autoComplete="off" value={d.website} onChange={put('website')} /></label>
           <div><Button type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</Button></div>
           <div role="status">{state === 'sending' && <p className="text-muted">This can take up to a minute. Please keep the page open.</p>}{state === 'failed' && <p className="text-bad">{why || 'Your message was not sent, but it is still here.'} <a href={mail} className="link">Open it in your email app</a></p>}</div>
