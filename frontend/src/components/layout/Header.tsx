@@ -10,7 +10,7 @@ import { ThemeButton } from './ThemeButton';
 const here = (n: NavItem, path: string) => n.href === path || n.items.some(([, h]) => h === path);
 
 function DesktopItem({ item, path }: { item: NavItem; path: string }) {
-  const [open, setOpen] = useState(false), box = useRef<HTMLLIElement>(null), current = here(item, path);
+  const [open, setOpen] = useState(false), [shut, setShut] = useState(false), box = useRef<HTMLLIElement>(null), current = here(item, path);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     if (!open) return;
@@ -19,11 +19,13 @@ function DesktopItem({ item, path }: { item: NavItem; path: string }) {
     addEventListener('pointerdown', away); addEventListener('keydown', key);
     return () => { removeEventListener('pointerdown', away); removeEventListener('keydown', key); };
   }, [open]);
+  // With a mouse, a list goes away by itself when the pointer leaves it or something in it is clicked.
+  const leave = (e: { pointerType: string }) => { if (e.pointerType === 'mouse') { setOpen(false); setShut(false); } }, done = () => { setOpen(false); setShut(true); };
   const look = `flex items-center gap-1.5 px-3 py-3.5 text-[.95rem] hover:text-accent xl:px-4 ${current ? 'text-accent' : ''}`;
-  const list = item.items.length > 0 && <ul className="min-w-60 border-t border-accent bg-bg py-2 shadow-[0_24px_50px_rgb(0_10_40/.12)]">{item.items.map(([l, h]) => <li key={h}><Link to={h} onClick={() => setOpen(false)} aria-current={h === path ? 'page' : undefined} className="block px-4 py-2 hover:text-accent aria-[current=page]:text-accent">{l}</Link></li>)}</ul>;
+  const list = item.items.length > 0 && <ul className="min-w-60 border-t border-accent bg-bg py-2 shadow-[0_24px_50px_rgb(0_10_40/.12)]">{item.items.map(([l, h]) => <li key={h}><Link to={h} onClick={done} aria-current={h === path ? 'page' : undefined} className="block px-4 py-2 hover:text-accent aria-[current=page]:text-accent">{l}</Link></li>)}</ul>;
   // A page opens on click and shows its parts on hover. Divisions and Community only open their list.
-  if (item.href) return <li className="group relative"><Link to={item.href} aria-current={item.href === path ? 'page' : undefined} className={look}>{item.label}</Link>{list && <div className="invisible absolute top-full left-0 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">{list}</div>}</li>;
-  return <li ref={box} className="relative"><button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={look}>{item.label}<LuChevronDown aria-hidden className={`transition-transform ${open ? 'rotate-180' : ''}`} /></button>{open && <div className="absolute top-full left-0">{list}</div>}</li>;
+  if (item.href) return <li className="group relative" onPointerLeave={leave} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setShut(false); }}><Link to={item.href} onClick={done} aria-current={item.href === path ? 'page' : undefined} className={look}>{item.label}</Link>{list && <div className={`invisible absolute top-full left-0 opacity-0 transition-opacity ${shut ? '' : 'group-hover:visible group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100'}`}>{list}</div>}</li>;
+  return <li ref={box} className="relative" onPointerLeave={leave}><button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={look}>{item.label}<LuChevronDown aria-hidden className={`transition-transform ${open ? 'rotate-180' : ''}`} /></button>{open && <div className="absolute top-full left-0">{list}</div>}</li>;
 }
 
 export function Header() {
