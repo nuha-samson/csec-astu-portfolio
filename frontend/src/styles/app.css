@@ -52,11 +52,11 @@
 @keyframes arrive { from { opacity: 0; } }
 
 /* The object in the sky */
-.sky { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.sky { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
 .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mate { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: .6rem; font-size: .9rem; line-height: 1; color: var(--star); }
+.mate { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: .6rem; font-size: .9rem; line-height: 1; color: var(--star); opacity: 0; transition: opacity .6s; }
 .mate::before { content: ''; width: .7rem; height: .7rem; border-radius: 50%; background: var(--rim); box-shadow: 0 0 0 .35rem rgb(var(--glow) / .3); }
-@media (max-width: 60.99rem) { .sky { top: auto; height: min(31rem, 108vw); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 76%, transparent); } }
+@media (max-width: 60.99rem) { .sky { top: auto; height: min(31rem, 108vw); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 91%, transparent); } }
 
 @media (max-width: 60.99rem) { .mate { gap: .45rem; font-size: .74rem; } .mate::before { width: .5rem; height: .5rem; box-shadow: 0 0 0 .22rem rgb(var(--glow) / .3); } }
 

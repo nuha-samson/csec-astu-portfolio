@@ -78,14 +78,16 @@ const SPOTS = [[-0.3, -0.76], [-0.57, -0.52], [0.02, -0.5], [-0.8, -0.22], [-0.6
 /** Draws a page's object in the sky and returns a function that stops it. */
 export function sculpture(c: HTMLCanvasElement, name: string, opt: { members?: number; active?: number; mates?: HTMLElement[] } = {}) {
   const make = PAGE[name]; if (!make) return () => {};
+  let tall = 0;
   return mount(c, [make(Math.max(100, Math.min(1500, opt.members ?? 500)))], {
     active: opt.active ?? 0,
     place: (w, h) => {
+      tall = h;
       const wide = innerWidth > 975;
       if (name === 'home') { if (!wide) { const r = Math.min(w * 0.54, h * 0.62); return [w * 0.64, r * 1.36, r]; } const r = w * 0.33; return [w * 0.85, r * 1.05 + 92, r]; }
       const r = wide ? Math.min(w * 0.19, h * 0.34) : Math.min(w, h) * 0.36; return [wide ? w * 0.74 : w / 2, wide ? h * 0.54 : h / 2, r];
     },
-    // the divisions, named, drifting slowly over the planet
-    frame: (cx, cy, size, t) => opt.mates?.forEach((m, i) => { const [x, y] = SPOTS[i % SPOTS.length]; m.style.transform = `translate(${cx + (x + Math.sin(t * 0.0003 + i * 2.6) * 0.025) * size}px, ${cy + (y + Math.cos(t * 0.00023 + i * 1.7) * 0.018) * size}px)`; }),
+    // the divisions, named, drifting slowly over the planet; on a short screen they move up, so none is lost at the bottom
+    frame: (cx, cy, size, t) => opt.mates?.forEach((m, i) => { const [x, deep] = SPOTS[i % SPOTS.length], low = Math.min(0.1, (tall * 0.85 - cy) / size), y = -0.76 + ((deep + 0.76) / 0.86) * (low + 0.76); m.style.opacity = '1'; m.style.transform = `translate(${cx + (x + Math.sin(t * 0.0003 + i * 2.6) * 0.025) * size}px, ${cy + (y + Math.cos(t * 0.00023 + i * 1.7) * 0.018) * size}px)`; }),
   });
 }
