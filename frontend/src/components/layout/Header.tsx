@@ -30,8 +30,9 @@ function DesktopItem({ item, path }: { item: NavItem; path: string }) {
 
 export function Header() {
   const c = useContent(), items = navigation(c), { pathname, hash } = useLocation(), path = pathname.replace(/(.)\/$/, '$1');
-  const [scrolled, setScrolled] = useState(false), [menu, setMenu] = useState(false);
-  useEffect(() => { const s = () => setScrolled(scrollY > 24); s(); addEventListener('scroll', s, { passive: true }); return () => removeEventListener('scroll', s); }, []);
+  const [scrolled, setScrolled] = useState(false), [away, setAway] = useState(false), [menu, setMenu] = useState(false);
+  // The menu leaves while someone scrolls down, and comes back when they scroll up a little.
+  useEffect(() => { let last = scrollY; const s = () => { const y = scrollY; setScrolled(y > 24); if (y < 80) setAway(false); else if (Math.abs(y - last) > 8) setAway(y > last); else return; last = y; }; s(); addEventListener('scroll', s, { passive: true }); return () => removeEventListener('scroll', s); }, []);
   useEffect(() => setMenu(false), [path, hash]);
   useEffect(() => {
     document.body.style.overflow = menu ? 'hidden' : '';
@@ -39,7 +40,7 @@ export function Header() {
     addEventListener('keydown', key); return () => { removeEventListener('keydown', key); document.body.style.overflow = ''; };
   }, [menu]);
   return (
-    <header className={`sticky top-0 z-30 transition-colors ${menu ? 'bg-bg' : scrolled ? 'bg-(--glass) backdrop-blur-lg' : ''}`}>
+    <header className={`sticky top-0 z-30 transition-[translate,background-color] duration-300 has-[:focus-visible]:translate-y-0 ${away && !menu ? '-translate-y-full' : ''} ${menu ? 'bg-bg' : scrolled ? 'bg-(--glass) backdrop-blur-lg' : ''}`}>
       <a href="#main" className="absolute -left-full z-50 bg-btn px-4 py-3 text-btn-ink focus:top-4 focus:left-4">Skip to the content</a>
       <div className="wrap grid h-19 grid-cols-[1fr_auto] items-center nav:grid-cols-[1fr_auto_1fr]">
         <Link to="/" className="w-fit" aria-label="CSEC ASTU, home"><Logo className="w-12" /></Link>
