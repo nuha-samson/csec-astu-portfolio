@@ -26,7 +26,7 @@ export function ErrorBoundary() {
   const e = useRouteError(), lost = isRouteErrorResponse(e) && e.status === 404;
   return (
     <main className="wrap grid min-h-svh content-center gap-6">
-      <h1>{lost ? "This page doesn't exist" : 'This page could not open'}</h1>
+      <h1>{lost ? 'Page not found' : 'This page could not open'}</h1>
       <p className="text-muted">{lost ? 'The link may be old or mistyped.' : 'Reload the page to try again.'}</p>
       <p><a className="btn" href="/">Go to the home page</a></p>
     </main>
