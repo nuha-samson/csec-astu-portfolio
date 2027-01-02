@@ -647,55 +647,64 @@
           "id": "club-president",
           "name": "Milkessa Habtamu",
           "role": "Club President",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/milkessa-habtamu-831bb432b/"
         },
         {
           "id": "vice-president",
           "name": "Tofik Abdulkerim",
           "role": "Vice President",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/tofik-dev"
         },
         {
           "id": "competitive-programming-head",
           "name": "Firaol Kefeni",
           "role": "Competitive Programming Head",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/firaol-kefeni-649a3b364/"
         },
         {
           "id": "development-division-head",
           "name": "Siham Kassim",
           "role": "Development Division Head",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/siham-kassim1212121212/"
         },
         {
           "id": "development-division-head-2",
           "name": "Fetiya Yusuf",
           "role": "Development Division Head",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/fetiya-yusuf/"
         },
         {
           "id": "cybersecurity-division-head",
           "name": "Ammar Sabit",
           "role": "Cybersecurity Division Head",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/ammarsabit/"
         },
         {
           "id": "social-media-head",
           "name": "Temkin Abdulmelik",
           "role": "Social Media Head",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/temkin-abdulmelik-195582306"
         },
         {
           "id": "data-science-head",
           "name": "Mikiyas Tadesse",
           "role": "Data Science Head",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/mikiyas-tadesse-759106345/"
         },
         {
           "id": "capacity-building-head",
           "name": "Ibrahim Kedir",
           "role": "Capacity Building Head",
-          "image": ""
+          "image": "",
+          "href": "https://www.linkedin.com/in/ibrahim-kedir-601420354/"
         }
       ]
     }
